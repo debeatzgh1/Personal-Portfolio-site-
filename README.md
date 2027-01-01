@@ -1,3 +1,439 @@
+<!-- ==========================================
+ DBZ PREMIUM SMART POPUP LAUNCHER
+ Reusable: GitHub Pages | Blogger | WordPress
+=========================================== -->
+
+<div id="dbz-smart-popup"></div>
+
+<style>
+#dbz-smart-popup,
+#dbz-smart-popup * {
+  box-sizing: border-box;
+}
+
+#dbz-smart-popup {
+  --dbz-primary: #2563eb;
+  --dbz-secondary: #10b981;
+  --dbz-bg: #0f172a;
+  --dbz-text: #ffffff;
+  --dbz-muted: #cbd5e1;
+  font-family: Inter, Arial, sans-serif;
+  position: relative;
+  z-index: 999999;
+}
+
+/* FULLSCREEN OVERLAY */
+#dbz-smart-popup .dbz-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(2, 6, 23, .94);
+  backdrop-filter: blur(15px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s ease,
+              visibility .45s ease;
+}
+
+#dbz-smart-popup .dbz-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* MAIN CARD */
+#dbz-smart-popup .dbz-card {
+  width: 100%;
+  max-width: 620px;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  text-align: center;
+  color: var(--dbz-text);
+  padding: 35px 25px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right,
+    rgba(37,99,235,.3), transparent 45%),
+    linear-gradient(145deg,#172554,#0f172a 70%);
+  box-shadow: 0 30px 100px rgba(0,0,0,.5);
+  transform: translateY(35px) scale(.96);
+  transition: transform .5s ease;
+}
+
+#dbz-smart-popup .active .dbz-card {
+  transform: translateY(0) scale(1);
+}
+
+/* CLOSE */
+#dbz-smart-popup .dbz-close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+#dbz-smart-popup .dbz-brand {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: rgba(16,185,129,.15);
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+#dbz-smart-popup .dbz-image {
+  width: 100%;
+  max-height: 230px;
+  object-fit: cover;
+  border-radius: 17px;
+  margin: 0 0 22px;
+  background: #1e293b;
+}
+
+#dbz-smart-popup .dbz-title {
+  font-size: clamp(25px,5vw,39px);
+  line-height: 1.2;
+  font-weight: 850;
+  margin: 0 0 15px;
+}
+
+#dbz-smart-popup .dbz-description {
+  color: var(--dbz-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 auto 25px;
+  max-width: 480px;
+}
+
+#dbz-smart-popup .dbz-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 330px;
+  padding: 17px 22px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(
+    100deg,
+    var(--dbz-primary),
+    var(--dbz-secondary)
+  );
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 25px rgba(37,99,235,.25);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+#dbz-smart-popup .dbz-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+
+#dbz-smart-popup .dbz-footer {
+  margin-top: 22px;
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* MOBILE */
+@media(max-width:480px) {
+  #dbz-smart-popup .dbz-card {
+    padding: 40px 19px 25px;
+    border-radius: 20px;
+  }
+
+  #dbz-smart-popup .dbz-image {
+    max-height: 180px;
+  }
+}
+
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion:reduce) {
+  #dbz-smart-popup .dbz-card,
+  #dbz-smart-popup .dbz-overlay {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================
+     REUSABLE CONFIGURATION
+  ====================================== */
+
+  const DBZ_CONFIG = {
+
+    brand: "🆕",
+
+    title: "Discover More. Build More. Achieve More.",
+
+    description:
+      "Explore innovative digital resources, AI tools, technology solutions and opportunities designed to help you grow.",
+
+    image:
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000",
+
+    redirectURL:
+      "https://bit.ly/m/Global-Agency-",
+
+    buttonText: "EXPLORE NOW ",
+
+    footer: "INNOVATION . TECHNOLOGY . DIGITAL GROWTH",
+
+    delayAfterClose: 45000,
+
+    initialDelay: 0,
+
+    primaryColor: "#2563eb",
+
+    secondaryColor: "#10b981",
+
+    background: "#0f172a",
+
+    showImage: true,
+
+    /* Change to true to stop repeat popups
+       after the first close. */
+    repeatEnabled: true,
+
+    /* Open destination in new tab */
+    openInNewTab: true
+
+  };
+
+  /* =====================================
+     INITIALIZE
+  ====================================== */
+
+  const root = document.getElementById(
+    "dbz-smart-popup"
+  );
+
+  if (!root) return;
+
+  if (root.dataset.initialized === "true") return;
+
+  root.dataset.initialized = "true";
+
+  let popupTimer = null;
+  let closedByUser = false;
+  let redirected = false;
+
+  /* Dynamic theme */
+  root.style.setProperty(
+    "--dbz-primary",
+    DBZ_CONFIG.primaryColor
+  );
+
+  root.style.setProperty(
+    "--dbz-secondary",
+    DBZ_CONFIG.secondaryColor
+  );
+
+  root.style.setProperty(
+    "--dbz-bg",
+    DBZ_CONFIG.background
+  );
+
+  /* =====================================
+     CREATE POPUP
+  ====================================== */
+
+  const overlay = document.createElement("div");
+
+  overlay.className = "dbz-overlay";
+
+  const card = document.createElement("div");
+
+  card.className = "dbz-card";
+
+  const close = document.createElement("button");
+
+  close.className = "dbz-close";
+  close.type = "button";
+  close.setAttribute("aria-label", "Close popup");
+  close.innerHTML = "&times;";
+
+  const brand = document.createElement("div");
+
+  brand.className = "dbz-brand";
+  brand.textContent = DBZ_CONFIG.brand;
+
+  const image = document.createElement("img");
+
+  image.className = "dbz-image";
+  image.alt = "Digital innovation and technology";
+  image.loading = "lazy";
+  image.decoding = "async";
+
+  if (DBZ_CONFIG.showImage) {
+    image.src = DBZ_CONFIG.image;
+  } else {
+    image.hidden = true;
+  }
+
+  const title = document.createElement("h2");
+
+  title.className = "dbz-title";
+  title.textContent = DBZ_CONFIG.title;
+
+  const description = document.createElement("p");
+
+  description.className = "dbz-description";
+  description.textContent = DBZ_CONFIG.description;
+
+  const button = document.createElement("a");
+
+  button.className = "dbz-button";
+  button.href = DBZ_CONFIG.redirectURL;
+  button.textContent = DBZ_CONFIG.buttonText;
+
+  if (DBZ_CONFIG.openInNewTab) {
+    button.target = "_blank";
+    button.rel = "noopener noreferrer";
+  }
+
+  const footer = document.createElement("div");
+
+  footer.className = "dbz-footer";
+  footer.textContent = DBZ_CONFIG.footer;
+
+  card.append(
+    close,
+    brand,
+    image,
+    title,
+    description,
+    button,
+    footer
+  );
+
+  overlay.appendChild(card);
+
+  root.appendChild(overlay);
+
+  /* =====================================
+     POPUP CONTROLS
+  ====================================== */
+
+  function showPopup() {
+
+    if (redirected) return;
+
+    clearTimeout(popupTimer);
+
+    overlay.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+  }
+
+  function hidePopup() {
+
+    overlay.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+    closedByUser = true;
+
+    scheduleNextPopup();
+
+  }
+
+  function scheduleNextPopup() {
+
+    clearTimeout(popupTimer);
+
+    if (
+      !DBZ_CONFIG.repeatEnabled ||
+      redirected
+    ) return;
+
+    popupTimer = setTimeout(function () {
+
+      if (!document.hidden) {
+        showPopup();
+      } else {
+        scheduleNextPopup();
+      }
+
+    }, DBZ_CONFIG.delayAfterClose);
+
+  }
+
+  /* =====================================
+     EVENT LISTENERS
+  ====================================== */
+
+  close.addEventListener("click", hidePopup);
+
+  button.addEventListener("click", function () {
+
+    redirected = true;
+
+    clearTimeout(popupTimer);
+
+    /* Browser handles the actual link navigation. */
+
+  });
+
+  /* ESCAPE TO CLOSE */
+  document.addEventListener("keydown", function (event) {
+
+    if (
+      event.key === "Escape" &&
+      overlay.classList.contains("active")
+    ) {
+      hidePopup();
+    }
+
+  });
+
+  /* =====================================
+     INITIAL DISPLAY
+  ====================================== */
+
+  setTimeout(function () {
+
+    showPopup();
+
+  }, DBZ_CONFIG.initialDelay);
+
+  /* Optional cleanup if page is leaving */
+  window.addEventListener("pagehide", function () {
+
+    clearTimeout(popupTimer);
+
+  });
+
+})();
+</script>
+
+
 <iframe src="https://form.jotform.com/241335470278053" width="100%" height="400" frameborder="0" allowfullscreen></iframe>
 
 
