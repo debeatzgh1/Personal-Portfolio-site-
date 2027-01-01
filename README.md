@@ -33,7 +33,7 @@
     top:14px;
     left:50%;
     transform:translateX(-50%);
-    width:105%;
+    width:120%;
     max-width:520px;
     z-index:999999;
     animation:dbzEntry .8s cubic-bezier(.175,.885,.32,1.2);
@@ -328,7 +328,7 @@
 
             <div class="dbz-slide active">
                 <div class="dbz-title">
-                    DeBeatzGH Digital Creator Hub
+                     Digital Creator Hub
                 </div>
                 <div class="dbz-desc">
                     Launch online businesses, AI tools, side hustles & premium digital resources.
@@ -395,7 +395,7 @@
 
 <!-- SMART POPUP -->
 <div class="dbz-popup" id="dbzPopup">
-    <h4>✨ Welcome to DeBeatzGH</h4>
+    <h4>✨ Welcome to online hub</h4>
     <p>
         Discover premium AI resources, side hustle starter kits, blogging tools,
         GitHub page templates and modern creator solutions.
