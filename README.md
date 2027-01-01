@@ -33,7 +33,7 @@
     top:14px;
     left:50%;
     transform:translateX(-50%);
-    width:92%;
+    width:105%;
     max-width:520px;
     z-index:999999;
     animation:dbzEntry .8s cubic-bezier(.175,.885,.32,1.2);
